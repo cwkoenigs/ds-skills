@@ -49,10 +49,13 @@ class Skills(unittest.TestCase):
                     done = self.kp(*(words if words != ["create"] else ["create", "--help"]), at=at)
                     self.assertEqual(done.returncode, 1 if words == ["skills"] else 0, done.stdout + done.stderr)      # 1: no copy of the skills in this home folder
 
-    def test_the_form_in_the_skill_is_a_decision(self):
-        at = self.top / "p"; self.kp("create", str(at), "--type", "base", "--no-install"); text = (ROOT / "skills/kp-changes/SKILL.md").read_text()
-        (at / "docs/adr/006-form.md").write_text(re.search(r"```markdown\n(.*?)```", text, re.S)[1]); done = self.kp("curate", "--check", "--json", at=at)
-        got = json.loads(done.stdout); self.assertEqual((got["not_read"], got["to_check"]), ([], []), done.stdout); self.assertIn("proposed", (self.kp("curate", at=at), (at / "docs/now.md").read_text())[1].lower())
+    def test_each_form_is_a_decision_of_its_kind(self):
+        at = self.top / "p"; self.kp("create", str(at), "--type", "base", "--no-install"); told = (ROOT / "skills/kp-changes/SKILL.md").read_text()
+        for number, kind in ((6, "choice"), (7, "architecture")):
+            self.assertIn(f"`{kind}.md`", told); text = (ROOT / f"skills/kp-changes/{kind}.md").read_text(); self.assertIn("\n## Decision\n" if kind == "architecture" else "\nsets:\n", text); (at / f"docs/adr/{number:03d}-form.md").write_text(text)
+        got = json.loads(self.kp("curate", "--check", "--json", at=at).stdout); self.assertEqual((got["not_read"], got["to_check"]), ([], [])); self.kp("curate", at=at)
+        page = (at / "docs/now.md").read_text(); self.assertIn("## Only proposed, not agreed\n\n- 006", page); self.assertNotIn("To look at", page)
+        past = (at / "docs/history.md").read_text(); self.assertRegex(past, r"\| 006 \| 2026-12-23 \|.*\| choice \| - \| proposed \|"); self.assertRegex(past, r"\| 007 \| 2026-12-23 \|.*\| architecture \| - \| proposed \|")
 
 
 if __name__ == "__main__":
