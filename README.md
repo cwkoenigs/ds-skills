@@ -4,8 +4,8 @@ The skills for agents that go with `kp`. **Nobody installs this folder.** `kp` f
 
 | Skill | For | What it does |
 |---|---|---|
-| `kp-changes` | every project | finds choices that nobody wrote down, writes them as decisions, and has them checked after a yes |
-| `kp` | every project | makes a project and keeps its decisions true |
+| `kp` | every project | makes or adopts a project, says where it stands and keeps its decisions true |
+| `kp-changes` | every project | everything about what changed: the decisions nobody wrote down, checked after a yes, the log or changelog line, the announcement, the release and notes |
 
 ## Add or change one
 

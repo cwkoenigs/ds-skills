@@ -45,8 +45,12 @@ class Skills(unittest.TestCase):
                 words = command.split()[1:]
                 if words[0] == "create" and len(words) > 1:
                     words = ["create", str(self.top / "made"), *words[2:], "--no-install"]
+                where = at
+                if words[0] == "adopt":                                                   # adopt is for a project that kp did not make
+                    where = self.top / f"plain-{skill.parent.name}"; where.mkdir(exist_ok=True)
+                    subprocess.run(["git", "init", "-q"], cwd=where, env=self.env, check=True)
                 with self.subTest(skill=skill.parent.name, command=command):
-                    done = self.kp(*(words if words != ["create"] else ["create", "--help"]), at=at)
+                    done = self.kp(*(words if words != ["create"] else ["create", "--help"]), at=where)
                     self.assertEqual(done.returncode, 1 if words == ["skills"] else 0, done.stdout + done.stderr)      # 1: no copy of the skills in this home folder
 
     def test_each_form_is_a_decision_of_its_kind(self):
