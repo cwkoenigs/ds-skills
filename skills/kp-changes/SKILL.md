@@ -1,6 +1,6 @@
 ---
 name: kp-changes
-description: "Write down the decisions that this project made and nobody recorded, have them checked, and say what is true now. Use when someone says kp changes, what changed, what did we decide, record this decision, write that down, write an ADR, update the decisions, are the decisions up to date, or at the end of a piece of work that chose a library, a tool, a format, a limit or a structure."
+description: "Everything about what changed in a project: write down the decisions nobody recorded and have them checked, log what shipped, draft the announcement, cut a release, keep a note. Use when someone says kp changes, what changed, what did we decide, record this decision, write that down, write an ADR, update the decisions, are the decisions up to date, log this change, what shipped, update the changelog, draft an announcement, who needs to know, notify stakeholders, cut a release, ship a version, keep a note, or at the end of a piece of work that chose a library, a tool, a format, a limit or a structure."
 metadata:
   project-types: "all"
   needs-kp: "3"
@@ -8,7 +8,19 @@ metadata:
 
 # kp-changes
 
-You notice, and `kp` keeps the record. Never edit `docs/now.md`, `docs/history.md`, `docs/now/` or the block between `<!-- now: ... -->` and `<!-- /now -->` in a decision.
+What changed, written down once and told to whoever needs it. You notice and write; `kp` keeps the record of the decisions. Never edit `docs/now.md`, `docs/history.md`, `docs/now/` or the block between `<!-- now: ... -->` and `<!-- /now -->` in a decision.
+
+| Asked for | Steps |
+|---|---|
+| A decision, what changed, are the decisions up to date, the end of a piece of work | 1 to 6 |
+| Log what shipped, update the changelog | 6 |
+| An announcement | 7 |
+| A release | 8 |
+| A note: a fact or a lesson that the code does not show | 9 |
+
+Do one of these per ask. At the end, offer the next one once, such as an announcement after a log line, and stop.
+
+**Do not invent.** Take only what the changes show, the files say or the person said. When you cannot tell what happened, ask.
 
 ## 1. Look
 
@@ -56,3 +68,37 @@ It says how many requests are due and about what they cost. A proposed decision 
 ## 5. Tell
 
 Read `docs/now.md` again and say in a few plain sentences: what is new, which older decision changed and what is left of it, what stands under `To look at`, what is only proposed and needs their word, and what is not decided. Commit only when they ask, and then what `kp` wrote together with the decision.
+
+## 6. Log
+
+One line in `docs/log.md`, newest last, for each change to what the project uses, runs on or decides, and for each decision of step 3 with its number:
+
+```markdown
+- 2026-12-28 — what changed, and why
+```
+
+When the file is missing, begin it with `# Log`. In a project that does not ship versions, that line is the whole record.
+
+A project that ships versions, with a `CHANGELOG.md` or version tags, also gets an entry there:
+
+- First compare its newest entries with `git log --oneline -20`. When something that shipped is missing, say so and offer to add it before the new one.
+- Put it under `## [Unreleased]`, in `Added`, `Changed`, `Deprecated`, `Removed`, `Fixed` or `Security`. One change may go in two.
+- Write for the person who did not do the work: what changed for them, with the pull request or commit. Say plainly when people will see something behave differently.
+- When it ships versions and has no `CHANGELOG.md`, make one that begins with `# Changelog`, a line that it follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and `## [Unreleased]`.
+
+## 7. Announce
+
+- Ask who needs to know, when nobody said: the team, a wider group of engineers, or people who are not technical. Each gets a draft of its own.
+- Take the facts from the decision, `docs/log.md` and the changelog. Do not ask again for what is written.
+- In this order: what changed, why it matters to them, what they need to do or that they need to do nothing, and where to ask. As long as the change deserves.
+- Save it as `docs/communications/YYYY-MM-DD-short-title.md` and show it, ready to copy. Never send it.
+
+## 8. Release
+
+- When `## [Unreleased]` is empty, say so and stop.
+- Propose the next version from what is in it: something that breaks raises the first number, something new the second, fixes alone the third. The number is the person's choice.
+- Rename `## [Unreleased]` to `## [1.4.0] - YYYY-MM-DD` with their number, and put a new empty `## [Unreleased]` above it. No tag and no push unless they ask.
+
+## 9. Note
+
+A fact that the code does not show, or a lesson from this project: one short file, `docs/notes/a-short-title.md`, with what it is, the cases it comes from, and what to do about it. Show it first and write it after a yes: a wrong note misleads whoever reads it next. When it is a lesson for every project, say so: it belongs to the team, not to this project.
