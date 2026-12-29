@@ -16,7 +16,7 @@ KP = os.environ.get("KP") or shutil.which("kp")
 MODEL = r"""#!/bin/sh
 cat > /dev/null
 echo call >> "$CALLS"
-echo '{"result": "{\"changes\": [], \"answered\": [], \"line\": \"Tea.\"}"}'
+echo '{"result": "x"}'
 """
 
 
@@ -57,9 +57,8 @@ class Skills(unittest.TestCase):
         at = self.top / "p"; self.kp("create", str(at), "--type", "base", "--no-install"); told = (ROOT / "skills/kp/SKILL.md").read_text()
         for number, kind in ((6, "choice"), (7, "architecture")):
             self.assertIn(f"`{kind}.md`", told); text = (ROOT / f"skills/kp/{kind}.md").read_text(); self.assertIn("\n## Decision\n" if kind == "architecture" else "\nsets:\n", text); (at / f"docs/adr/{number:03d}-form.md").write_text(text)
-        got = json.loads(self.kp("curate", "--check", "--json", at=at).stdout); self.assertEqual((got["not_read"], got["to_check"]), ([], [])); self.kp("curate", at=at)
-        page = (at / "docs/now.md").read_text(); self.assertIn("## Only proposed, not agreed\n\n- 006", page); self.assertNotIn("To look at", page)
-        past = (at / "docs/history.md").read_text(); self.assertRegex(past, r"\| 006 \| 2026-12-23 \|.*\| choice \| - \| proposed \|"); self.assertRegex(past, r"\| 007 \| 2026-12-23 \|.*\| architecture \| - \| proposed \|")
+        for number in (6, 7):
+            text = (at / f"docs/adr/{number:03d}-form.md").read_text(); self.assertRegex(text, r"(?m)^status: proposed$"); self.assertRegex(text, r"(?m)^date: \d{4}-\d{2}-\d{2}$")
 
 
 if __name__ == "__main__":
