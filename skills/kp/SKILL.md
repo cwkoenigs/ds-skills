@@ -13,7 +13,7 @@ metadata:
 | Asked for | Go to |
 |---|---|
 | A new project | Make |
-| A project that exists already | Now: it works in any repository with a `docs/adr/` folder |
+| A project that exists already, adopt this repo, use kp here | Make, the last paragraph, then Now |
 | Where it stands, what is decided now, are the decisions up to date, a push refused because `docs/now.md` is behind | Now |
 | What changed, a decision, the end of a piece of work | What changed, steps 1 to 3 |
 | Log what shipped, update the changelog | step 4 |
@@ -32,6 +32,8 @@ kp create ~/dev/my-tool --type python-cli
 ```
 
 Types: `base`, `analysis`, `ml`, `python-cli`, `python-package`, `streamlit-app`. It makes the files, a first `docs/now.md`, the environment, a local repository and the check before a push. It asks no model and pushes nothing. **Run again, it finishes what is missing and rewrites nothing.**
+
+A repository made some other way: in it, `kp guidance --restore`. It adds only kp's parts, the rules at the end of `AGENTS.md`, a pointer for Copilot when there is none and the check before a push, and turns the check on in this clone. Show the person what it printed, then do Now, since a push is refused until `docs/now.md` is there.
 
 ## Now
 
