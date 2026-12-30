@@ -53,12 +53,20 @@ class Skills(unittest.TestCase):
                     done = self.kp(*(words if words != ["create"] else ["create", "--help"]), at=where)
                     self.assertEqual(done.returncode, 1 if words == ["skills"] else 0, done.stdout + done.stderr)      # 1: no copy of the skills in this home folder
 
-    def test_each_form_is_a_decision_of_its_kind(self):
-        at = self.top / "p"; self.kp("create", str(at), "--type", "base", "--no-install"); told = (ROOT / "skills/kp/SKILL.md").read_text()
-        for number, kind in ((6, "choice"), (7, "architecture")):
-            self.assertIn(f"`{kind}.md`", told); text = (ROOT / f"skills/kp/{kind}.md").read_text(); self.assertIn("\n## Decision\n" if kind == "architecture" else "\nsets:\n", text); (at / f"docs/adr/{number:03d}-form.md").write_text(text)
-        for number in (6, 7):
-            text = (at / f"docs/adr/{number:03d}-form.md").read_text(); self.assertRegex(text, r"(?m)^status: proposed$"); self.assertRegex(text, r"(?m)^date: \d{4}-\d{2}-\d{2}$")
+    def test_the_form_is_in_the_skill_and_kp_writes_its_first_decisions_in_it(self):
+        """One form in every project. It is in the skill itself, since an agent may not be allowed to open a file beside it."""
+        told = (ROOT / "skills/kp/SKILL.md").read_text(); form = told.split("```markdown\n# ADR-", 1)[1].split("```", 1)[0]
+        heads = re.findall(r"^## .+$", form, re.M)
+        self.assertEqual(heads, ["## " + h for h in ("Status", "Date", "Context", "Options considered", "Decision", "Consequences", "Validation", "Review date")])
+        at = self.top / "p"; self.kp("create", str(at), "--type", "base", "--no-install")
+        for file in (at / "docs/adr").glob("*.md"):
+            text = file.read_text(); self.assertRegex(text, rf"\A# ADR-{file.name[:3]}: .+\n\n## Status\n\naccepted\n"); self.assertLessEqual(set(re.findall(r"^## .+$", text, re.M)), set(heads))
+
+    def test_a_write_up_is_one_request_done_to_the_end(self):
+        told = (ROOT / "skills/kp/SKILL.md").read_text(); part = told.split("\n## Write up\n", 1)[1].split("\n## Set up\n", 1)[0]
+        self.assertEqual([h[4] for h in re.findall(r"^### .+$", part, re.M)], list("123456"))
+        for place in ("docs/adr/", "docs/log.md", "docs/now.md"):
+            self.assertIn(place, part)
 
 
 if __name__ == "__main__":

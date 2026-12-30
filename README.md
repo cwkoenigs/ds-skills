@@ -4,7 +4,7 @@ The skills for agents that go with `kp`. **Nobody installs this folder.** `kp` f
 
 | Skill | For | What it does |
 |---|---|---|
-| `kp` | every project | the one skill: makes or adopts a project, says where it stands, keeps its decisions true, and writes down what changed: the log or changelog line, the announcement, the release and notes |
+| `kp` | every project | the one skill. "Write up my changes" writes the decisions, the log and `docs/now.md` from what changed; it also makes a project, sets up an old repository, and drafts the announcement, the release and notes |
 
 ## Add or change one
 
