@@ -68,6 +68,15 @@ class Skills(unittest.TestCase):
         for place in ("docs/adr/", "docs/log.md", "docs/now.md"):
             self.assertIn(place, part)
 
+    def test_somebody_who_does_not_know_kp_is_told_what_to_say(self):
+        """Every suggestion gives words that the skill also answers to, and the description has the words of somebody who asks for help."""
+        text = (ROOT / "skills/kp/SKILL.md").read_text(); head, told = text.split("\n---\n", 1); part = told.split("\n## Suggest\n", 1)[1].split("\n## Make\n", 1)[0]
+        description = re.search(r'^description: "(.*)"$', head, re.M)[1]; self.assertLessEqual(len(description), 1024)      # agents cut or refuse a longer one
+        for words in ("help", "what can I do here", "I am new"):
+            self.assertIn(words, description)
+        for words in ("write up my changes", "where are we", "cut a release", "draft an announcement", "set up this repo"):
+            self.assertIn(words, part); self.assertIn(words, description)
+
 
 if __name__ == "__main__":
     unittest.main()

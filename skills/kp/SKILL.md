@@ -1,6 +1,6 @@
 ---
 name: kp
-description: "The one skill for a project. Its main job is one request, 'write up my changes': it reads what changed, writes each decision as an ADR, adds the log lines, brings docs/now.md up to date and shows the result. It also makes a new project, sets up an old repository, says where a project stands, drafts an announcement, cuts a release and keeps a note. Use it before the last commit of any piece of work that chose or dropped a tool, a library, a format, a limit, a data source or a structure, without being asked. Use it when someone says kp, write up my changes, what changed, curate this repo, record this decision, write an ADR, why did we, log this change, what shipped, update the changelog, make a new project, set up this repo, use kp here, where are we, what is decided now, draft an announcement, cut a release, keep a note, or when a push is refused because docs/now.md is behind. It does everything so-changes did."
+description: "The one skill for a project. Main job, 'write up my changes': it reads what changed, writes each decision as an ADR, adds the log lines and brings docs/now.md up to date. It also suggests what to do next, makes a project, sets up an old repository, says where a project stands, drafts an announcement, cuts a release and keeps a note. Use it before the last commit of any piece of work that chose or dropped a tool, a library, a format, a limit, a data source or a structure, without being asked. Use it for kp, write up my changes, what changed, curate this repo, record this decision, write an ADR, why did we, log this change, update the changelog, make a new project, set up this repo, use kp here, where are we, what is decided now, draft an announcement, cut a release, keep a note, or when a push is refused because docs/now.md is behind. And when someone does not know what to ask for: help, what can I do here, which skill, show me all skills, I am new, what now."
 metadata:
   project-types: "all"
   needs-kp: "5"
@@ -14,6 +14,7 @@ metadata:
 | A new project | Make |
 | Set up an old repository, use kp here, curate this repo | Set up |
 | Where are we, what is decided now | Where are we |
+| Nothing but `kp`, help, what can I do here, which skill, all skills, I am new, what now | Suggest |
 | An announcement, a release, a note | the part with that name |
 
 **Never invent.** Take only what the changes show, the files say or the person said. A made-up reason is worse than none. When a reason is not known, write "The reason was not recorded."
@@ -160,6 +161,48 @@ For a repository that kp did not make, or one where nothing was ever written up.
    8. Which limits and rules do the files or commits state, and what was tried and dropped?
 3. Write one ADR for each of 1 to 7 that the files answer and no ADR covers yet. No answer in the files means no ADR. Of 8, write the five at most that cost the most when somebody breaks them. A person has to read and confirm these, so twelve is the most in all. Say under Context which file or commit shows it.
 4. Do steps 4 to 6 of Write up. One log line covers all of them. In the block, `Also found` names the rules of 8 that you did not write, in a few words each, so that the person can ask for them.
+
+## Suggest
+
+The person does not know what there is, so never answer with "what would you like to do?". Look, then offer. Write nothing.
+
+```bash
+last=$(git log -1 --format=%h -- docs/now.md); echo "last write-up: ${last:-none}"
+git log --oneline ${last:+$last..HEAD} | head -20; git status --short
+grep -rlx proposed docs/adr 2>/dev/null; sed -n '/## \[Unreleased\]/,/^## \[[0-9]/p' CHANGELOG.md 2>/dev/null
+```
+
+1. Offer what fits this project now, three at most, the most useful first:
+
+   | What you see | The words to say | What they get |
+   |---|---|---|
+   | No `docs/now.md` | set up this repo with kp | the decisions that nobody wrote down, twelve at most |
+   | Commits or files that `docs/log.md` and the ADRs do not have yet | write up my changes | those decisions and the log, written for them |
+   | Changes that are written up, and not committed | commit this work | the code and its write-up in one commit |
+   | ADRs with status `proposed` | which decisions are not confirmed? | the list, to say yes or no to |
+   | Lines under Unreleased | cut a release | a version number and the changelog |
+   | A change that other people will notice | draft an announcement for the team | a short text, saved and never sent |
+   | None of these | where are we | what is decided and what is open |
+
+2. Then the other skills, from the list of skills that you have in this session: three at most that fit the files here or what the person is doing. Say what the person gets, not how it works. Leave out a skill whose purpose you do not know, and one that does what kp does. When none fits, leave the part out.
+3. Answer in this form, with real numbers from this project, and nothing after it:
+
+```
+You can say any of these here:
+
+  "write up my changes"   2 commits and 4 files are not written up: you get the decisions and the log
+  "where are we"          what is decided and what is open, on one page
+
+Other skills that fit this project:
+
+  "review my changes"     a second opinion on the code (so-codex-review)
+
+Or say in your own words what you want to do. "Show me all skills" gives the whole list.
+```
+
+When they ask for all skills: only the ones that they or the team installed, and not one that came with the program. Group them by what a person wants to do, one line each: the words to say, what they get, the name. Put skills that do the same job on one line.
+
+**The last line of other work.** When a piece of work is done and one of the lines above is the natural next step, name it in one last line: `Next you can say "cut a release": 6 changes are waiting.` One line, never the same one twice in a conversation, and none when nothing fits.
 
 ## Make
 
