@@ -1,6 +1,6 @@
 ---
 name: kp
-description: "The one skill for a project. Main job, 'write up my changes': it reads what changed, writes each decision as an ADR, adds the log lines and brings docs/now.md up to date. It also suggests what to do next, makes a project, sets up an old repository, says where a project stands, drafts an announcement, cuts a release and keeps a note. Use it before the last commit of any piece of work that chose or dropped a tool, a library, a format, a limit, a data source or a structure, without being asked. Use it for kp, write up my changes, what changed, curate this repo, record this decision, write an ADR, why did we, log this change, update the changelog, make a new project, set up this repo, use kp here, where are we, what is decided now, draft an announcement, cut a release, keep a note, or when a push is refused because docs/now.md is behind. And when someone does not know what to ask for: help, what can I do here, which skill, what skills do we have, I am new, what now."
+description: "The one skill for a project. Main job, 'write up my changes': it reads what changed, writes each decision as an ADR, adds the log lines and brings docs/now.md up to date. It also suggests what to do next, makes a project, sets up an old repository, says where a project stands, drafts an announcement, cuts a release and keeps a note. Use it before the last commit of any piece of work that chose or dropped a tool, a library, a format, a limit, a data source or a structure, without being asked. Use it for kp, write up my changes, what changed, curate this repo, record this decision, write an ADR, why did we, log this change, update the changelog, make a new project, set up this repo, use kp here, where are we, what is decided now, draft an announcement, cut a release, keep a note, or when a push is refused because docs/now.md is behind. And when someone does not know what to ask for: help, what can I do here, which skill, show me all skills, I am new, what now."
 metadata:
   project-types: "all"
   needs-kp: "5"
@@ -14,7 +14,7 @@ metadata:
 | A new project | Make |
 | Set up an old repository, use kp here, curate this repo | Set up |
 | Where are we, what is decided now | Where are we |
-| Nothing but `kp`, help, what can I do here, which skill, I am new, what now | Suggest |
+| Nothing but `kp`, help, what can I do here, which skill, all skills, I am new, what now | Suggest |
 | An announcement, a release, a note | the part with that name |
 
 **Never invent.** Take only what the changes show, the files say or the person said. A made-up reason is worse than none. When a reason is not known, write "The reason was not recorded."
@@ -177,7 +177,8 @@ grep -rlx proposed docs/adr 2>/dev/null; sed -n '/## \[Unreleased\]/,/^## \[[0-9
    | What you see | The words to say | What they get |
    |---|---|---|
    | No `docs/now.md` | set up this repo with kp | the decisions that nobody wrote down, twelve at most |
-   | Commits or files since the last write-up | write up my changes | those decisions and the log, written for them |
+   | Commits or files that `docs/log.md` and the ADRs do not have yet | write up my changes | those decisions and the log, written for them |
+   | Changes that are written up, and not committed | commit this work | the code and its write-up in one commit |
    | ADRs with status `proposed` | which decisions are not confirmed? | the list, to say yes or no to |
    | Lines under Unreleased | cut a release | a version number and the changelog |
    | A change that other people will notice | draft an announcement for the team | a short text, saved and never sent |
@@ -199,7 +200,7 @@ Other skills that fit this project:
 Or say in your own words what you want to do. "Show me all skills" gives the whole list.
 ```
 
-When they ask for all skills: the ones that they or the team installed, not those that came with the program. Group them by what a person wants to do, one line each: the words to say, what they get, the name. Put skills that do the same job on one line.
+When they ask for all skills: only the ones that they or the team installed, and not one that came with the program. Group them by what a person wants to do, one line each: the words to say, what they get, the name. Put skills that do the same job on one line.
 
 **The last line of other work.** When a piece of work is done and one of the lines above is the natural next step, name it in one last line: `Next you can say "cut a release": 6 changes are waiting.` One line, never the same one twice in a conversation, and none when nothing fits.
 
