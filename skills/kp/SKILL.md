@@ -51,7 +51,7 @@ Choices made together for one reason are one decision. When nothing is a decisio
 
 ## Status
 
-proposed
+accepted
 
 Supersedes: ADR-004
 
@@ -86,7 +86,8 @@ None set.
 ```
 
 - **The title** says what holds, as a statement: "Weighings are stored in SQLite", not "Store weighings in SQLite".
-- **Status** is one word. `accepted` only when the person said so in this conversation, or a file or commit names who decided it. Everything else is `proposed`, also when a commit message gives a good reason: the person says yes to all of them at the end.
+- **Status** is one word, and it is `accepted`: a decision that is written down holds until a later one replaces it. It is `proposed` in two cases only: nothing uses it yet and the person did not decide it, or you chose it yourself and it would replace an older decision.
+- **Who chose it** stands under Context, in a few words: the person, whoever a file or commit names, or "The agent chose this." When you only found it in use, say where. Never write a choice of your own as if the person had made it.
 - **Supersedes** only when it replaces an earlier decision, wholly or in part. Then say under Decision what of the old one still holds. When nothing of it does, change the one word under the old file's Status to `superseded`. Change nothing else in an older file.
 - **Options**: the ones that were really weighed. When you made the choice yourself, give the ones you passed over. When you only found it, write "No other option was recorded."
 
@@ -115,7 +116,7 @@ Rewritten whole from docs/adr up to ADR 012 on 2026-12-30. The files there are t
 
 ## Not confirmed yet
 
-- What is in use but only proposed, in one line. (008)
+- What is proposed and does not hold yet, in one line. (008)
 
 ## Not decided
 
@@ -131,17 +132,19 @@ Check that every new ADR has its log line and its line in `docs/now.md`. Then en
 ```
 Wrote up the changes since 2026-12-27: 3 commits, 2 files not committed.
 
-ADR-012  proposed  Weighings are stored in SQLite
+ADR-012  accepted  Weighings are stored in SQLite (my choice)
 ADR-013  accepted  The command line uses Typer (replaces ADR-006)
 Log      2 lines
 Left out a test fix, a routine sync
 Noticed  README still names a command that is gone
 
-Did you decide ADR-012? Say yes and I mark it accepted.
+ADR-012 was my choice. Tell me if you want it another way.
 ```
 
 - `Noticed` is for what is wrong and not fixed, the most serious first, three at most. Leave the line out when there is nothing.
-- Ask only about the ones that are `proposed`. On a yes, change the word under Status and the page, nothing else.
+- Mark the ones that you chose yourself with `(my choice)`, and name them in the last line. Without one, leave that line out. Do not ask the person to confirm what is `accepted`.
+- When the person wants one another way: change the file when it is not committed yet, and otherwise write a new ADR that replaces it.
+- For one that is `proposed`, the last line asks for a yes or no. On a yes, change the word under Status and the page, and when it replaces all of an older one, that one's word too.
 - When there was nothing to write, say so in one line, and leave every file as it is.
 - Commit only when asked, or when it belongs to work that you are committing anyway: then in the same commit. Never push unasked.
 
@@ -159,7 +162,7 @@ For a repository that kp did not make, or one where nothing was ever written up.
    6. Where does it run, and how is it released?
    7. Where do secrets and personal settings go?
    8. Which limits and rules do the files or commits state, and what was tried and dropped?
-3. Write one ADR for each of 1 to 7 that the files answer and no ADR covers yet. No answer in the files means no ADR. Of 8, write the five at most that cost the most when somebody breaks them. A person has to read and confirm these, so twelve is the most in all. Say under Context which file or commit shows it.
+3. Write one ADR for each of 1 to 7 that the files answer and no ADR covers yet. No answer in the files means no ADR. Of 8, write the five at most that cost the most when somebody breaks them. A person has to read these, so twelve is the most in all. They are in use, so they are `accepted`. Say under Context which file or commit shows it.
 4. Do steps 4 to 6 of Write up. One log line covers all of them. In the block, `Also found` names the rules of 8 that you did not write, in a few words each, so that the person can ask for them.
 
 ## Suggest
