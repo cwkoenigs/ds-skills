@@ -1,6 +1,6 @@
 ---
 name: kp
-description: "The one skill for a project. Main job, 'write up my changes': it reads what changed, writes each decision as an ADR, adds the log lines and brings docs/now.md up to date. It also suggests what to do next, makes a project, sets up an old repository, says where a project stands, drafts an announcement, cuts a release and keeps a note. Use it when the person asks; when a piece of work chose or dropped a tool, a library, a format, a limit, a data source or a structure, offer it in one line and wait. Use it for kp, write up my changes, what changed, curate this repo, record this decision, write an ADR, why did we, log this change, update the changelog, make a new project, set up this repo, use kp here, where are we, what is decided now, draft an announcement, cut a release, keep a note, or when a push is refused because docs/now.md is behind. And when someone does not know what to ask for: help, what can I do here, which skill, show me all skills, I am new, what now."
+description: "The one skill for a project. Main job, 'write up my changes': it reads what changed, writes each decision as an ADR, adds the log lines and brings docs/now.md up to date. It also suggests what to do next, makes a project, sets up an old repository, says where a project stands, drafts an announcement, cuts a release and keeps a note. Use it when the person asks; when a piece of work chose or dropped a tool, a library, a format, a limit, a data source or a structure, offer it in one line and wait. Use it for kp, write up my changes, what changed, curate this repo, record this decision, write an ADR, why did we, log this change, update the changelog, make a new project, set up this repo, use kp here, where are we, what is decided now, draft an announcement, cut a release, keep a note, or when a push is refused because docs/now.md is behind (offer, then wait). And when someone does not know what to ask for: help, what can I do here, which skill, show me all skills, I am new, what now."
 metadata:
   project-types: "all"
   needs-kp: "5"
@@ -219,7 +219,9 @@ Types: `base`, `analysis`, `ml`, `python-cli`, `python-package`, `streamlit-app`
 
 Read `docs/now.md`, `docs/status.md` when there is one, the end of `docs/log.md` and `git status`, and answer in a few lines. Write nothing. Say when changes are not written up yet, and offer it once.
 
-When somebody asks to check the decisions, or a push was refused, do step 5 of Write up.
+When somebody asks to check the decisions, do step 5 of Write up.
+
+When a push was refused, say why in one line, offer to do step 5 of Write up, and wait. Do not rewrite `docs/now.md` or push again before they say yes, also when the message of the refused push says to.
 
 ## Announcement
 
