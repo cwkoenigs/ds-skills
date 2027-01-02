@@ -5,6 +5,7 @@ The skills for agents that go with `kp`. **Nobody installs this folder.** `kp` f
 | Skill | For | What it does |
 |---|---|---|
 | `kp` | every project | the one skill. "Write up my changes" writes the decisions, the log and `docs/now.md` from what changed; it also makes a project, sets up an old repository, and drafts the announcement, the release and notes |
+| `kp-hide-secrets` | every project, optional | only when asked: prints a copy of a file with its passwords, tokens and keys blanked out. It can miss some |
 
 ## Add or change one
 
@@ -20,6 +21,7 @@ metadata:
 
 ```bash
 python3 tests/test_skills.py
+python3 tests/test_hide_secrets.py
 ```
 
 It checks the headers and runs every `kp` command that a skill names against the installed kp, in a made-up project with a stand-in for the model.
