@@ -10,7 +10,7 @@ metadata:
 
 | Asked for | Do |
 |---|---|
-| Write up my changes, what changed, record a decision, log or changelog, the end of a piece of work | **Write up**, all six steps |
+| Write up my changes, what changed, record a decision, log or changelog | **Write up**, all six steps |
 | A new project | Make |
 | Set up an old repository, use kp here, curate this repo | Set up |
 | Where are we, what is decided now | Where are we |
